@@ -59,17 +59,6 @@ export default function IndexPage() {
           </Link>
           。
         </p>
-        <section aria-labelledby="activity-8-heading" className="grid gap-12">
-          <h2 id="activity-8-heading" className="typography-headline3 m-0 text-teal-PRIMARY">
-            活動 8：無障礙檢測練習
-          </h2>
-          <p className="typography-body1 m-0">
-            使用 Freego 檢查活動導覽、課程內容與行前提醒，開啟報告並記錄檢測結果。從第一頁開始，依頁面連結繼續練習。
-          </p>
-          <Link href="./b/test-practice/1/" className={`${textLink} justify-self-start`}>
-            開始活動 8：無障礙檢測練習（B 版）
-          </Link>
-        </section>
       </Container>
     </main>
   )
