@@ -146,3 +146,9 @@ VITE_BASE_PATH=/a11y-tutorial npm run build
 
 - `public/files/` 的兩個 PDF 是佔位檔，由 `node scripts/make-placeholder-pdfs.mjs` 產生，大小接近頁面上描述的 200KB、100KB。
 - 字型 Noto Sans TC 由 Google Fonts 載入，離線時會退回系統字型。
+
+## WAVE 檢測練習
+
+首頁下方的「WAVE 檢測練習」連到 `/test-demo/`，從舊 A11yTutorial 專案搬入；保留九個 WAVE 目標範例與模擬搜尋、名額查詢、報名功能。
+
+元件與 WAVE 官方分類對照見 [WAVE 練習說明](docs/wave-practice.md)。此頁使用 `@coseeing/ui` 共用元件，資源皆位於 `public/`。

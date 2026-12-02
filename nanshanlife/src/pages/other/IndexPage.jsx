@@ -59,6 +59,17 @@ export default function IndexPage() {
           </Link>
           。
         </p>
+        <section aria-labelledby="wave-practice-heading" className="grid gap-12">
+          <h2 id="wave-practice-heading" className="typography-headline3 m-0 text-teal-PRIMARY">
+            WAVE 檢測練習
+          </h2>
+          <p className="typography-body1 m-0">
+            使用志工活動介紹與報名頁，練習 WAVE 的六大分類、定位元素與判讀檢測結果。
+          </p>
+          <Link href="./test-demo/" className={`${textLink} justify-self-start`}>
+            開始 WAVE 檢測練習
+          </Link>
+        </section>
       </Container>
     </main>
   )

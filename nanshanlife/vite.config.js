@@ -34,6 +34,7 @@ const pages = {
   'b-practice-1': 'b/test-practice/1/index.html',
   'b-practice-2': 'b/test-practice/2/index.html',
   'b-practice-3': 'b/test-practice/3/index.html',
+  'wave-demo': 'test-demo/index.html',
   'practice-index': 'test-practice/index.html',
   'practice-1': 'test-practice/1/index.html',
   'practice-2': 'test-practice/2/index.html',
