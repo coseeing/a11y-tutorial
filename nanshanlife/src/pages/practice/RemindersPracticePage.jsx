@@ -9,7 +9,7 @@ export default function RemindersPracticePage({ variant = "" }) {
       <h1 className="typography-headline1 m-0 text-teal-700">週末修繕工作坊</h1>
       <Card title="行前提醒" padded>
         <img src={appPath("/wave-demo/celebration.svg")} alt="" width="180" height="48" className="mb-12 h-48 w-auto" />
-        <p className="typography-body2 m-0 text-teal-700">
+        <p id="practice-checkin-note" className="typography-body2 m-0" style={{ color: variant === "a" ? "#1f4147" : "#b0b0b0", backgroundColor: "#ffffff" }}>
           請在活動開始前 15 分鐘報到。
         </p>
         <p className="typography-body1 mb-0 mt-12">現場備有工具，請自備要修理的小物。</p>

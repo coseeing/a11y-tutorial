@@ -4,7 +4,7 @@ import { appPath } from './paths.js'
 export function PracticeLayout({ children }) {
   return (
     <div className="flex min-h-screen flex-col" style={{
-      // Keep CJK glyphs consistent even when page B deliberately lacks lang.
+      // Keep CJK glyphs consistent across exercise pages.
       '--font-inter': 'Inter, "Noto Sans TC", "Noto Sans CJK TC", "PingFang TC", "Microsoft JhengHei", sans-serif',
       '--font-noto': '"Noto Sans TC", "Noto Sans CJK TC", "PingFang TC", "Microsoft JhengHei", sans-serif',
       fontFamily: 'var(--font-noto)',

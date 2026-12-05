@@ -27,15 +27,14 @@
 頁面原始碼在 `src/pages/practice/`，使用 `@coseeing/ui` 的 Card、Button、Link、
 Table、Tabs、Accordion、Field、Input、Checkbox 等共用元件。圖片與其他資源都放在 `public/`。
 
-活動 8 已改用 Freego Dec 19 2025 規則設計，B 版每頁有三種機器檢測問題，共九種；A 版修正這九種問題。
-第 1 頁檢查連結名稱、圖片 alt 及空白主標題；第 2 頁檢查網頁 title、表格表頭關聯及
-iframe 名稱；第 3 頁檢查網頁 lang、姓名標籤及 fieldset 的 legend。
-請勿修正 B 版的這些教學目標。模擬報名不會送出或儲存個人資料。
+活動 8 已改回 WAVE，B 版每頁三個檢測目標，共九項；A 版提供正常對照。
+第 1 頁檢查連結名稱、海報 alt 與相鄰重複連結；第 2 頁檢查標題跳級、下午場表格與
+可疑替代文字；第 3 頁檢查對比、姓名標籤與失效 ARIA 說明參照。
+請勿修正 B 版刻意設置的目標。學員需用 WAVE 的 Details、Reference、Contrast 與 Structure 操作及判讀。
 
-執行 `npm test` 可驗證情境與操作。九個檢測碼、實際規則驗證方式及學習單連結見
-[`docs/freego-practice.md`](docs/freego-practice.md)。授課前仍需以授課版本 Freego
-啟用 JavaScript 並逐頁產生單頁報告。這些目標均屬 A 級碼，可使用 A 或 AA 檢測；
-目前學習單以 AA 規劃。上午／下午場表格與電子信箱是正常對照，不再作為錯誤題目。
+執行 `npm test` 可驗證情境與操作。九個項目及學員／助教學習單連結見
+[`docs/wave-exercises.md`](docs/wave-exercises.md)。第 2 頁切換下午場後請重新啟動 WAVE；
+不需要 Freego、全站掃描、排除設定或檢測碼。模擬報名不會送出或儲存個人資料。
 
 ### 正式網址
 

@@ -8,15 +8,7 @@ const quickLinkClass = "inline-flex min-h-40 min-w-40 items-center justify-cente
 export default function NavigationPracticePage({ variant = "" }) {
   return (
     <>
-      {variant === "a" ? (
-        <h1 id="practice-page-heading" className="typography-headline1 m-0 text-teal-700">週末修繕工作坊</h1>
-      ) : (
-        <>
-          {/* The template leaves an empty heading while visible text is a paragraph. */}
-          <h1 id="practice-page-heading" className="sr-only" />
-          <p className="typography-headline1 m-0 text-teal-700">週末修繕工作坊</p>
-        </>
-      )}
+      <h1 id="practice-page-heading" className="typography-headline1 m-0 text-teal-700">週末修繕工作坊</h1>
       <Card title="活動導覽" padded>
         <div className="flex flex-wrap gap-24">
           <div>
@@ -35,14 +27,21 @@ export default function NavigationPracticePage({ variant = "" }) {
         </div>
       </Card>
       <Card title="活動海報" padded>
-        {/* Freego HM1110100C: information-bearing image intentionally lacks alt. */}
+        {/* WAVE alt_missing: information-bearing image intentionally lacks alt. */}
         <img id="practice-poster" alt={variant === "a" ? "週末修繕工作坊：木製品修繕與衣物修補，09:30–15:30，社區活動中心。" : undefined} src={appPath('/practice/workshop-poster.svg')} width="640" height="240" className="h-auto w-full max-w-[64rem]" />
       </Card>
       <Card title="課程快訊" padded>
         <img id="practice-news-decoration" src={appPath('/wave-demo/celebration.svg')} alt="" width="180" height="48" className="mb-12 h-48 w-auto" />
         <p className="typography-body1 mb-12 mt-0">各場次的時間與名額已更新，報名前請先確認。</p>
-        <div className="typography-body1 flex flex-wrap gap-16">
-          <Link href={practicePath(2, variant)} className="underline">瀏覽課程場次</Link>
+        <div id="practice-news-links" className="typography-body1 flex flex-wrap gap-16">
+          {variant === "a" ? (
+            <Link href={`${practicePath(2, variant)}#practice-sessions`} className="underline">瀏覽課程場次<span className="ml-16">查看剩餘名額</span></Link>
+          ) : (
+            <>
+              <Link href={`${practicePath(2, variant)}#practice-sessions`} className="underline">瀏覽課程場次</Link>
+              <Link href={`${practicePath(2, variant)}#practice-sessions`} className="underline">查看剩餘名額</Link>
+            </>
+          )}
         </div>
       </Card>
       <Card id="workshop-program" title="課程內容" padded>

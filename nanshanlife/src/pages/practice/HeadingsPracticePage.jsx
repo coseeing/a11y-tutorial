@@ -1,7 +1,7 @@
 import { Card, Button, Table, Tabs } from "@coseeing/ui"
 import { useState } from 'react'
 import { appPath, practicePath } from "./paths.js"
-import { PracticeScheduleTable } from './PracticeScheduleTable.jsx'
+import { WaveLayoutTable } from '../wave/WaveLayoutTable.jsx'
 
 
 const columns = [
@@ -12,29 +12,31 @@ const columns = [
 
 export default function HeadingsPracticePage({ variant = "" }) {
   const [summaryOpen, setSummaryOpen] = useState(false)
+  const SectionHeading = variant === "a" ? "h3" : "h4"
+  const AfternoonTable = variant === "a" ? Table : WaveLayoutTable
   return (
     <>
       <h1 className="typography-headline1 m-0 text-teal-700">週末修繕工作坊</h1>
       <Card title="課程內容" padded>
         <p className="typography-body1 mt-0">帶一件想修理的小物，一起練習延長它的使用壽命。</p>
-        <h3 className="typography-headline4 mb-8">當天會做什麼</h3>
+        <SectionHeading id="practice-program-heading" className="typography-headline4 mb-8">當天會做什麼</SectionHeading>
         <ul className="typography-body1 mb-0 list-disc pl-24">
           <li>辨識損壞的原因</li>
           <li>認識基本工具</li>
           <li>分組修理日常小物</li>
         </ul>
       </Card>
-      <Card title="可報名場次" padded>
+      <Card id="practice-sessions" title="可報名場次" padded>
         <Tabs
           label="修繕場次"
           items={[
             {
               label: "上午場",
-              content: <PracticeScheduleTable variant={variant} columns={columns} rows={[{ className: "木製品修繕", time: "09:30–11:00", seats: "已額滿" }, { className: "家具保養", time: "11:10–12:00", seats: "5 位" }]} />,
+              content: <div id="practice-morning-table"><Table columns={columns} rows={[{ className: "木製品修繕", time: "09:30–11:00", seats: "已額滿" }, { className: "家具保養", time: "11:10–12:00", seats: "5 位" }]} /></div>,
             },
             {
               label: "下午場",
-              content: <Table columns={columns} rows={[{ className: "衣物修補", time: "14:00–15:30", seats: "3 位" }]} />,
+              content: <div id="practice-afternoon-table"><AfternoonTable columns={columns} rows={[{ className: "衣物修補", time: "14:00–15:30", seats: "3 位" }]} /></div>,
             },
           ]}
         />
@@ -48,13 +50,13 @@ export default function HeadingsPracticePage({ variant = "" }) {
       </Card>
       <Card title="上課地點" padded>
         <p className="typography-body1 mt-0">社區活動中心一樓，從正門進入後直走即可到達服務台。</p>
-        {/* Freego HM1410201C: embedded content intentionally lacks title. */}
-        <iframe id="practice-venue-frame" title={variant === "a" ? "活動中心位置示意" : undefined} srcDoc={'<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><title>活動中心位置示意</title></head><body style="font-family:sans-serif;background:#f6f7f1;color:#10242a;padding:1rem"><p>社區活動中心</p><p>正門 → 服務台 → 修繕教室</p></body></html>'} className="h-[16rem] w-full rounded-8 border border-bg-warm-gray" />
+        <iframe id="practice-venue-frame" title="活動中心位置示意" srcDoc={'<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><title>活動中心位置示意</title></head><body style="font-family:sans-serif;background:#f6f7f1;color:#10242a;padding:1rem"><p>社區活動中心</p><p>正門 → 服務台 → 修繕教室</p></body></html>'} className="h-[16rem] w-full rounded-8 border border-bg-warm-gray" />
       </Card>
       <Card title="主辦單位" padded>
         <img
           src={appPath("/brand/coseeing-logo.svg")}
-          alt="Coseeing"
+          id="practice-organizer-logo"
+          alt={variant === "a" ? "Coseeing" : "image"}
           width="232"
           height="32"
           className="h-auto w-[23.2rem] max-w-full"
