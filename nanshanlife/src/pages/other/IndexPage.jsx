@@ -49,7 +49,7 @@ export default function IndexPage() {
         </p>
         <Table columns={COLUMNS} rows={rows} />
         <p className="typography-body2 m-0 text-teal-300">
-          例外：講師招募活動頁另有狀態文字、操作指示，以及放大與窄視窗時的排版差異；B 版的消息來源連結與消費者保護法連結，畫面上也顯示完整網址；B 版的表單出錯時只有紅框，沒有錯誤文字。輔助頁：
+          例外：講師招募活動頁另有狀態文字、操作指示、下載按鈕的可見文字，以及放大與窄視窗時的排版差異；B 版的消息來源連結與消費者保護法連結，畫面上也顯示完整網址；B 版的表單出錯時只有紅框，沒有錯誤文字。輔助頁：
           <Link href="./notice/" className={textLink}>
             主辦單位公告
           </Link>
