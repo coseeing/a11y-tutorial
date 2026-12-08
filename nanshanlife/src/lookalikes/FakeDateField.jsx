@@ -1,8 +1,8 @@
 // ⚠️ B 版專用：刻意做壞的「日期欄位＋日曆」。不要修好它。
 //
 // 外觀與 A 版的 DateField 完全相同（共用 site/CalendarShell.jsx 的版面），但：
-//   - 欄位：畫面上的標籤文字沒有和輸入框關聯，只剩 placeholder → NVDA 只念「編輯區」，
-//     一輸入提示就消失；沒有「必要的」；沒有展開／收合狀態
+//   - 欄位：畫面上的標籤文字與格式提示都和 A 版相同，但都沒有和輸入框關聯，只剩 placeholder
+//     → NVDA 只念「編輯區」（或念出 placeholder，一輸入就消失）；沒有「必要的」；沒有展開／收合狀態
 //   - 日曆按鈕：念得出「選擇日期 按鈕」，但沒有 aria-haspopup → 不知道按下去會跳出東西
 //   - 開啟日曆：焦點留在按鈕上；日曆沒有對話框角色與名稱 → NVDA 什麼都沒念
 //   - 日期格：方向鍵沒有作用，每一格都要按 Tab 才到得了；每格只念數字，不知道是星期幾
@@ -18,7 +18,7 @@
 import { Input } from '@coseeing/ui'
 import { useEffect, useRef, useState } from 'react'
 import { CalendarShell, DateFieldFrame, dayClass, FieldLabel } from '../site/CalendarShell.jsx'
-import { addMonths, DATE_PLACEHOLDER, formatDate, parseDate, sameDay, today } from '../site/calendar.js'
+import { addMonths, DATE_HINT, DATE_PLACEHOLDER, formatDate, parseDate, sameDay, today } from '../site/calendar.js'
 import { inputInvalidLook } from '../site/styles.js'
 
 /** 問題：關閉日曆後，焦點沒有回到欄位，而是跳回頁面最上方的網站名稱。 */
@@ -103,6 +103,9 @@ export function FakeDateField({ id, label, required, value, onChange, error }) {
           />
         ) : null
       }
-    />
+    >
+      {/* 問題：格式提示畫面上看得到（與 A 版相同），但沒有 id、沒有用 aria-describedby 關聯 */}
+      <p className="typography-body2 m-0 text-teal-300">{DATE_HINT}</p>
+    </DateFieldFrame>
   )
 }

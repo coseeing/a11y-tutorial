@@ -1,0 +1,2 @@
+# 可能含 GitHub Packages 的 token，不得提交
+.npmrc

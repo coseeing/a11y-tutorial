@@ -24,7 +24,7 @@ const MAIN_TITLE_ID = 'main-title'
  * - TableComponent：({ columns, rows }) => JSX（A 版 DS Table，B 版 FakeTable）
  * - links：({ brochure, source }) 中的兩個連結元素
  * - readMoreProps：(ids) => 給「閱讀更多」按鈕的無障礙屬性
- * - followIconProps：「關注講者」按下後出現的 ✓ 圖示的屬性（A 版名稱「已」，B 版沒有名稱）
+ * - followButtonProps：(followed) => 給「關注講者」按鈕的無障礙屬性（A 版 aria-label 在「關注講者」「已關注講者」之間切換，B 版沒有）
  * - DateFieldComponent：「依日期查詢活動」的日期欄位＋日曆（A 版 DateField，B 版 FakeDateField）
  * - CheckboxControl：訂閱電子報的核取方塊
  * - exposeRequired、exposeError：頁尾 Email 欄位的必填、錯誤是否讓輔助科技知道（A 版 true，B 版 false）
@@ -41,7 +41,7 @@ export function NewsPage({
   TableComponent,
   links,
   readMoreProps,
-  followIconProps,
+  followButtonProps,
   DateFieldComponent,
   CheckboxControl,
   exposeRequired,
@@ -73,7 +73,7 @@ export function NewsPage({
               item={item}
               links={links}
               readMoreProps={readMoreProps}
-              followIconProps={followIconProps}
+              followButtonProps={followButtonProps}
               TitleTag={newsTitleTag}
               lang={markLanguage ? item.lang : undefined}
             />
@@ -151,7 +151,7 @@ export function NewsPage({
 }
 
 // lang 只加在標題、摘要、全文上：卡片裡的日期與按鈕仍是中文。
-function NewsCard({ item, links, readMoreProps, followIconProps, TitleTag, lang }) {
+function NewsCard({ item, links, readMoreProps, followButtonProps, TitleTag, lang }) {
   const [expanded, setExpanded] = useState(false)
   const id = useId()
   const ids = { buttonId: `${id}-button`, titleId: `${id}-title`, contentId: `${id}-content` }
@@ -165,7 +165,7 @@ function NewsCard({ item, links, readMoreProps, followIconProps, TitleTag, lang 
           </TitleTag>
           <p className="typography-body2 m-0 mt-4 text-teal-300">{item.date}</p>
         </div>
-        {item.followable ? <FollowButton iconProps={followIconProps} /> : null}
+        {item.followable ? <FollowButton a11yProps={followButtonProps} /> : null}
       </div>
       <p lang={lang} className="typography-body1 m-0 mt-12">
         {item.summary(links)}
@@ -192,19 +192,23 @@ function NewsCard({ item, links, readMoreProps, followIconProps, TitleTag, lang 
 
 /**
  * 「關注講者」切換按鈕（切換按鈕作法一：名稱改變）。
- * 未關注時畫面是「關注講者」，按下後前面多一個 ✓ 圖示。按鈕沒有 aria-pressed：
- * - A 版：✓ 圖示的名稱是「已」，按鈕的名稱變成「已關注講者」，NVDA 當下念出
- * - B 版：✓ 圖示沒有名稱，按鈕的名稱一直是「關注講者」，按下後沒有任何念出
+ * 畫面文字一直是「關注講者」，按下後前面多一個 ✓ 圖示（aria-hidden），畫面上不顯示「已」。
+ * 按鈕沒有 aria-pressed：
+ * - A 版：按鈕的 aria-label 在「關注講者」「已關注講者」之間切換，名稱改變，NVDA 當下念出
+ *   （取消關注時也明確設回 aria-label，不要移除屬性：移除後 NVDA 瀏覽模式可能沿用舊名稱，
+ *   要按 NVDA+F5 重新整理才會更新）
+ * - B 版：沒有 aria-label，名稱一直是畫面文字「關注講者」，按下後沒有任何念出
  */
-function FollowButton({ iconProps }) {
+function FollowButton({ a11yProps }) {
   const [followed, setFollowed] = useState(false)
   return (
     <button
       type="button"
       className={`${smallGreenStrokeButton} shrink-0 gap-4`}
       onClick={() => setFollowed((v) => !v)}
+      {...a11yProps(followed)}
     >
-      {followed ? <FollowedIcon {...iconProps} /> : null}
+      {followed ? <FollowedIcon /> : null}
       關注講者
     </button>
   )

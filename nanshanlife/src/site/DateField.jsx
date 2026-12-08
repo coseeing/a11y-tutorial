@@ -201,10 +201,10 @@ export function DateField({ id, label, required, value, onChange, error }) {
         ) : null
       }
     >
-      {/* 格式提示：畫面不顯示，由 aria-describedby 提供給輔助科技。 */}
-      <span id={hintId} hidden>
+      {/* 格式提示：顯示在欄位下方，並以 aria-describedby 與欄位關聯。 */}
+      <p id={hintId} className="typography-body2 m-0 text-teal-300">
         {DATE_HINT}
-      </span>
+      </p>
       {error ? <FieldError id={errorId}>{error}</FieldError> : null}
     </DateFieldFrame>
   )

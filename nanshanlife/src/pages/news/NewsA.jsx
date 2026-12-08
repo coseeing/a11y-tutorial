@@ -50,8 +50,9 @@ export default function NewsA() {
         'aria-expanded': expanded,
         'aria-controls': contentId,
       })}
-      // ✓ 圖示的名稱是「已」→ 按下後按鈕的名稱變成「已關注講者」
-      followIconProps={{ role: 'img', 'aria-label': '已' }}
+      // 畫面文字不變；aria-label 在「關注講者」「已關注講者」之間切換（✓ 圖示 aria-hidden）。
+      // 取消關注時也明確設回 aria-label，不移除屬性，NVDA 瀏覽模式才會即時更新
+      followButtonProps={(followed) => ({ 'aria-label': followed ? '已關注講者' : '關注講者' })}
       DateFieldComponent={DateField}
       CheckboxControl={RealCheckbox}
       exposeRequired

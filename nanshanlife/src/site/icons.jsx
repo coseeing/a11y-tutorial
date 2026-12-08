@@ -66,12 +66,12 @@ export function HeartIcon({ filled, ...props }) {
 }
 
 /**
- * 「關注講者」按下後出現的 ✓。這個圖示帶有意義（已經關注了），所以沒有預設 aria-hidden，
- * 由使用端決定：A 版給名稱「已」（role="img" aria-label="已"），B 版沒有名稱。
+ * 「關注講者」「關注講師」按下後出現的 ✓。「已關注」的意思由按鈕的 aria-label
+ * （例如「已關注講者」）表達，這個圖示只是裝飾，所以預設 aria-hidden。
  */
 export function FollowedIcon(props) {
   return (
-    <svg viewBox="0 0 16 16" width="14" height="14" fill="none" {...props}>
+    <svg viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true" {...props}>
       <path d="M3 8.5l3.25 3.25L13 4.5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   )

@@ -41,8 +41,8 @@ export default function NewsB() {
       // 沒有展開／收合狀態
       readMoreProps={() => ({ 'aria-label': 'read more' })}
       // 問題：沒有角色、沒有核取狀態（Tab 到得了、空白鍵勾得了）
-      // 問題：✓ 圖示沒有名稱 → 按鈕的名稱一直是「關注講者」，按下後沒有任何念出
-      followIconProps={{ 'aria-hidden': true }}
+      // 問題：按下後只多一個 ✓ 圖示（aria-hidden），名稱一直是「關注講者」，按下後沒有任何念出
+      followButtonProps={() => ({})}
       // 問題：沒有標籤與格式提示、日曆沒有告知、焦點沒移進日曆、不能用方向鍵…
       // （見 lookalikes/FakeDateField.jsx）
       DateFieldComponent={FakeDateField}
