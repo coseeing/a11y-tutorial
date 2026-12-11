@@ -20,8 +20,8 @@ export function PreparationChecklist({ variant = "" }) {
         <Input id="practice-name" name="name" autoComplete="off" />
       </div>
       <Field label="電子信箱" htmlFor="practice-email">
-        <Input id="practice-email" name="email" type="email" autoComplete="off" aria-describedby={variant === "a" ? "practice-contact-help" : "practice-email-help"} />
-        <small id="practice-contact-help" className="typography-body2 m-0 block" style={{ color: variant === "a" ? "#1f4147" : "#777777", backgroundColor: "#eeeeee" }}>
+        <Input id="practice-email" name="email" type="email" autoComplete="off" aria-describedby="practice-contact-help" />
+        <small id="practice-contact-help" className="typography-body2 m-0 block" style={{ color: "#1f4147", backgroundColor: "#eeeeee" }}>
           僅用於通知課程異動。
         </small>
       </Field>
