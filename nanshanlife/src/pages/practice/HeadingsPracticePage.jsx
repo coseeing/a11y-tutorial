@@ -60,7 +60,7 @@ export default function HeadingsPracticePage({ variant = "" }) {
       </Card>
       <Card title="主辦單位" padded>
         <img
-          src={appPath("/brand/coseeing-logo.svg")}
+          src={appPath("/brand/coseeing-logo-light-background.svg")}
           id="practice-organizer-logo"
           alt={variant === "a" ? "Coseeing" : "image"}
           width="232"
