@@ -2,6 +2,7 @@ import { Card, Button, Table, Tabs } from "@coseeing/ui"
 import { useState } from 'react'
 import { appPath, practicePath } from "./paths.js"
 import { WaveLayoutTable } from '../wave/WaveLayoutTable.jsx'
+import { PracticeDisclosure } from './PracticeDisclosure.jsx'
 
 
 const columns = [
@@ -47,6 +48,11 @@ export default function HeadingsPracticePage({ variant = "" }) {
           <input id="practice-summary-button" alt="查看課程摘要" type="image" src={appPath('/practice/course-info.svg')} width="40" height="40" className="h-40 w-40 cursor-pointer rounded-8 bg-teal-700 p-8" />
         </form>
         <p role="status" className="typography-body1 mb-0">{summaryOpen ? '木製品修繕與衣物修補均提供現場示範及實作。' : ''}</p>
+      </Card>
+      <Card title="上課須知" padded>
+        <PracticeDisclosure label="查看上課須知" buttonStyle={{ color: variant === "a" ? "#ffffff" : "#999999", backgroundColor: "#1f4147" }}>
+          請穿著方便活動的衣物，並提早到場報到。
+        </PracticeDisclosure>
       </Card>
       <Card title="上課地點" padded>
         <p className="typography-body1 mt-0">社區活動中心一樓，從正門進入後直走即可到達服務台。</p>
