@@ -1,4 +1,4 @@
-import { Card, ArrowRightIcon, Link } from "@coseeing/ui"
+import { Card, ArrowRightIcon, Input, Link } from "@coseeing/ui"
 import { PracticeDisclosure as Disclosure } from "./PracticeDisclosure.jsx"
 import { appPath, practicePath } from "./paths.js"
 
@@ -9,6 +9,15 @@ export default function NavigationPracticePage({ variant = "" }) {
   return (
     <>
       <h1 id="practice-page-heading" className="typography-headline1 m-0 text-teal-700">週末修繕工作坊</h1>
+      {variant === "b" && (
+        <Card title="紀錄表填寫範例" padded>
+          {/* Temporary screenshot example: the visible caption intentionally does not label the field. */}
+          <div className="grid max-w-[36rem] gap-8">
+            <p className="typography-strong2 m-0">Email</p>
+            <Input id="practice-record-example-email" type="email" autoComplete="off" />
+          </div>
+        </Card>
+      )}
       <Card title="活動導覽" padded>
         <div className="flex flex-wrap gap-24">
           <div>
