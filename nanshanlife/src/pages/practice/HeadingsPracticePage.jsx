@@ -50,7 +50,7 @@ export default function HeadingsPracticePage({ variant = "" }) {
         <p role="status" className="typography-body1 mb-0">{summaryOpen ? '木製品修繕與衣物修補均提供現場示範及實作。' : ''}</p>
       </Card>
       <Card title="上課須知" padded>
-        <PracticeDisclosure label="查看上課須知" buttonStyle={{ color: variant === "a" ? "#ffffff" : "#999999", backgroundColor: "#1f4147" }}>
+        <PracticeDisclosure label="查看上課須知" buttonStyle={{ color: "#ffffff", backgroundColor: "#1f4147" }}>
           請穿著方便活動的衣物，並提早到場報到。
         </PracticeDisclosure>
       </Card>

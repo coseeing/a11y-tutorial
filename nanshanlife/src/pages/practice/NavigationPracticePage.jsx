@@ -32,7 +32,7 @@ export default function NavigationPracticePage({ variant = "" }) {
       </Card>
       <Card title="課程快訊" padded>
         <img id="practice-news-decoration" src={appPath('/wave-demo/celebration.svg')} alt="" width="180" height="48" className="mb-12 h-48 w-auto" />
-        <p id="practice-news-note" className="typography-body1 mb-12 mt-0" style={{ color: variant === "a" ? "#1f4147" : "#888888", backgroundColor: "#ffffff" }}>
+        <p id="practice-news-note" className="typography-body1 mb-12 mt-0" style={{ color: "#1f4147", backgroundColor: "#ffffff" }}>
           各場次的時間與名額已更新，報名前請先確認。
         </p>
         <div id="practice-news-links" className="typography-body1 flex flex-wrap gap-16">
