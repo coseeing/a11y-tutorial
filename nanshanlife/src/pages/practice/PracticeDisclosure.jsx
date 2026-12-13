@@ -1,7 +1,7 @@
 import { useId, useState } from 'react'
 import { DisclosureButton } from '../../site/DisclosureButton.jsx'
 
-export function PracticeDisclosure({ label, children }) {
+export function PracticeDisclosure({ label, buttonStyle, children }) {
   const id = useId()
   const [expanded, setExpanded] = useState(false)
   return (
@@ -9,6 +9,7 @@ export function PracticeDisclosure({ label, children }) {
       <DisclosureButton
         text={label}
         expanded={expanded}
+        style={buttonStyle}
         onToggle={() => setExpanded((value) => !value)}
         a11yProps={{ 'aria-expanded': expanded, 'aria-controls': id }}
       />

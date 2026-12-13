@@ -10,13 +10,14 @@ import { smallGreenStrokeButton } from './styles.js'
  *
  * DS 的 Button 不接受 aria-* 屬性，所以這裡用原生 <button> 套 DS Button 的樣式。
  */
-export function DisclosureButton({ id, text, expanded, onToggle, a11yProps }) {
+export function DisclosureButton({ id, text, expanded, onToggle, a11yProps, style }) {
   return (
     <button
       id={id}
       type="button"
       onClick={onToggle}
       className={`${smallGreenStrokeButton} gap-8`}
+      style={style}
       {...a11yProps}
     >
       {text}

@@ -2,6 +2,7 @@ import { Card, Button, Table, Tabs } from "@coseeing/ui"
 import { useState } from 'react'
 import { appPath, practicePath } from "./paths.js"
 import { WaveLayoutTable } from '../wave/WaveLayoutTable.jsx'
+import { PracticeDisclosure } from './PracticeDisclosure.jsx'
 
 
 const columns = [
@@ -48,13 +49,18 @@ export default function HeadingsPracticePage({ variant = "" }) {
         </form>
         <p role="status" className="typography-body1 mb-0">{summaryOpen ? '木製品修繕與衣物修補均提供現場示範及實作。' : ''}</p>
       </Card>
+      <Card title="上課須知" padded>
+        <PracticeDisclosure label="查看上課須知" buttonStyle={{ color: "#ffffff", backgroundColor: "#1f4147" }}>
+          請穿著方便活動的衣物，並提早到場報到。
+        </PracticeDisclosure>
+      </Card>
       <Card title="上課地點" padded>
         <p className="typography-body1 mt-0">社區活動中心一樓，從正門進入後直走即可到達服務台。</p>
         <iframe id="practice-venue-frame" title="活動中心位置示意" srcDoc={'<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><title>活動中心位置示意</title></head><body style="font-family:sans-serif;background:#f6f7f1;color:#10242a;padding:1rem"><p>社區活動中心</p><p>正門 → 服務台 → 修繕教室</p></body></html>'} className="h-[16rem] w-full rounded-8 border border-bg-warm-gray" />
       </Card>
       <Card title="主辦單位" padded>
         <img
-          src={appPath("/brand/coseeing-logo.svg")}
+          src={appPath("/brand/coseeing-logo-light-background.svg")}
           id="practice-organizer-logo"
           alt={variant === "a" ? "Coseeing" : "image"}
           width="232"

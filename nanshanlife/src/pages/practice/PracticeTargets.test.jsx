@@ -27,12 +27,12 @@ for (const variant of ['b', '']) {
       expect(container.querySelector('#practice-organizer-logo')).toHaveAttribute('alt', 'image')
       expect(container.querySelector('#practice-venue-frame')).toHaveAttribute('title', '活動中心位置示意')
     })
-    it('page 3 has low contrast, unnamed name field and broken email description reference', () => {
+    it('page 3 keeps low contrast on the check-in note and the name field unnamed', () => {
       const { container } = render(<RemindersPracticePage variant={variant} />)
       expect(container.querySelector('#practice-checkin-note')).toHaveStyle({ color: '#b0b0b0', backgroundColor: '#ffffff' })
       expect(computeAccessibleName(container.querySelector('#practice-name'))).toBe('')
-      expect(container.querySelector('#practice-email')).toHaveAttribute('aria-describedby', 'practice-email-help')
-      expect(container.querySelector('#practice-email-help')).toBeNull()
+      expect(screen.getByRole('textbox', { name: '電子信箱' })).toHaveAccessibleDescription('僅用於通知課程異動。')
+      expect(container.querySelector('#practice-contact-help')).toHaveStyle({ color: '#1f4147', backgroundColor: '#eeeeee' })
       expect(container.querySelector('#practice-skills legend')).toHaveTextContent('想學的技能')
     })
   })
@@ -61,11 +61,15 @@ describe('WAVE practice comparison and interaction', () => {
     expect(screen.getByRole('textbox', { name: '電子信箱' })).toHaveAccessibleDescription('僅用於通知課程異動。')
     expect(screen.getByRole('link', { name: '回到活動導覽' })).toHaveAttribute('href', expect.stringContaining('/a/test-practice/1/'))
   })
-  it('all entry documents retain meaningful titles and language', () => {
+  it('entry documents retain meaningful titles, with language missing only for the page 3 exercise', () => {
     for (const prefix of ['a/', 'b/', '']) {
       for (const page of [1, 2, 3]) {
         const html = readFileSync(`${prefix}test-practice/${page}/index.html`, 'utf8')
-        expect(html).toMatch(/<html\s+lang="zh-Hant"/)
+        if (page === 3 && prefix !== 'a/') {
+          expect(html).not.toMatch(/<html\b[^>]*\blang\s*=/)
+        } else {
+          expect(html).toMatch(/<html\s+lang="zh-Hant"/)
+        }
         expect(html).toMatch(/<title>[^<\s][^<]+<\/title>/)
       }
     }
