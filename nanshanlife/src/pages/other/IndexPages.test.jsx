@@ -28,10 +28,9 @@ describe('student home page (/)', () => {
       './b/test-practice/2/',
       './b/test-practice/3/',
     ])
-    for (const n of [1, 2, 3, 4, 5, 6, 7]) {
+    for (const n of [1, 2, 3, 4, 5, 6, 7, 8]) {
       expect(screen.getByRole('link', { name: new RegExp(`^活動 ${n} 學習單（`) })).toHaveAttribute('href', expect.stringMatching(/^https:\/\/drive\.google\.com\/file\/d\//))
     }
-    expect(screen.queryByRole('link', { name: /活動 8 學習單/ })).toBeNull()
     expect(container.textContent).not.toMatch(/有問題|良好|工作人員/)
     expect(hrefs.some((href) => href.includes('staff'))).toBe(false)
   })

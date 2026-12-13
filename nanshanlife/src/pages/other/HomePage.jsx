@@ -53,9 +53,9 @@ const ACTIVITIES = [
   },
   {
     number: 8,
-    // 活動 8 學習單尚未完成，完成後加在最前面。
     links: [
       { label: '活動 8 WAVE 檢測練習', href: './test-demo/' },
+      { label: '活動 8 學習單（Word）', href: driveFile('1VJrGy2ahAxHYb7JrnYz75MTFKRviejFm') },
       { label: '活動 8 頁面 - 1', href: './b/test-practice/1/' },
       { label: '活動 8 頁面 - 2', href: './b/test-practice/2/' },
       { label: '活動 8 頁面 - 3', href: './b/test-practice/3/' },
