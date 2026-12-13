@@ -1,6 +1,6 @@
 ## WAVE 檢測練習
 
-首頁下方的「開始 WAVE 檢測練習」可開啟 `/test-demo/`。頁面以「志工服務日」活動介紹與報名為情境，使用既有的 `@coseeing/ui` 的 Container、Card、Tag、Field、Input、Button、SearchIcon、Table 與 Link，以及搬移後的 WavePageHeader。所有資料與 SVG 海報都在本機，不依賴外部 API。搜尋、名額查詢與模擬報名可以操作，個人資料不會送出或儲存。
+工作人員索引頁 `/staff/` 下方的「開始 WAVE 檢測練習」與學員首頁的「活動 8 WAVE 檢測練習」都可開啟 `/test-demo/`。頁面以「志工服務日」活動介紹與報名為情境，使用既有的 `@coseeing/ui` 的 Container、Card、Tag、Field、Input、Button、SearchIcon、Table 與 Link，以及搬移後的 WavePageHeader。所有資料與 SVG 海報都在本機，不依賴外部 API。搜尋、名額查詢與模擬報名可以操作，個人資料不會送出或儲存。
 
 學員頁不直接列出解答。下表供講師備課使用，分類與項目 ID 對照 [WAVE 官方文件](https://wave.webaim.org/api/docs?format=html)：
 

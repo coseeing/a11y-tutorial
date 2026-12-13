@@ -1,4 +1,5 @@
-// 講師索引頁：列出各範例頁的連結與用途（對應各單元教材的附錄 A）。
+// 工作人員索引頁（/staff/）：列出各範例頁的連結與用途（對應各單元教材的附錄 A）。
+// 本頁標出 A 版（良好）、B 版（有問題），只給講師與助教使用；學員入口是根目錄的 HomePage。
 
 import { Container, Link, Table } from '@coseeing/ui'
 import { textLink } from '../../site/styles.js'
@@ -34,27 +35,27 @@ function PageLink({ href }) {
 
 const rows = PAGES.map((page) => ({
   name: page.name,
-  a: <PageLink href={`./a/${page.path}/`} />,
-  b: <PageLink href={`./b/${page.path}/`} />,
+  a: <PageLink href={`../a/${page.path}/`} />,
+  b: <PageLink href={`../b/${page.path}/`} />,
   usage: page.usage,
 }))
 
-export default function IndexPage() {
+export default function StaffIndexPage() {
   return (
     <main>
       <Container className="grid gap-24 py-40">
-        <h1 className="typography-headline2 m-0 text-teal-PRIMARY">工作坊範例索引</h1>
+        <h1 className="typography-headline2 m-0 text-teal-PRIMARY">工作人員索引｜工作坊範例</h1>
         <p className="typography-body1 m-0">
           活動 1～7 使用虛構網站「好好學」線上課程平台，活動 8 使用「週末修繕工作坊」。每個頁面都有 A 版（良好）與 B 版（有問題），兩版外觀與文字相同，差異包含輔助科技讀到的資訊，以及活動 8 的文字對比。
         </p>
         <Table columns={COLUMNS} rows={rows} />
         <p className="typography-body2 m-0 text-teal-300">
           例外：講師招募活動頁另有狀態文字、操作指示、下載按鈕的可見文字，以及放大與窄視窗時的排版差異；B 版的消息來源連結與消費者保護法連結，畫面上也顯示完整網址；B 版的表單出錯時只有紅框，沒有錯誤文字。輔助頁：
-          <Link href="./notice/" className={textLink}>
+          <Link href="../notice/" className={textLink}>
             主辦單位公告
           </Link>
           、
-          <Link href="./done/" className={textLink}>
+          <Link href="../done/" className={textLink}>
             註冊完成
           </Link>
           。
@@ -66,7 +67,7 @@ export default function IndexPage() {
           <p className="typography-body1 m-0">
             使用志工活動介紹與報名頁，練習 WAVE 的六大分類、定位元素與判讀檢測結果。
           </p>
-          <Link href="./test-demo/" className={`${textLink} justify-self-start`}>
+          <Link href="../test-demo/" className={`${textLink} justify-self-start`}>
             開始 WAVE 檢測練習
           </Link>
         </section>

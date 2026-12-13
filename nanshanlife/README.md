@@ -10,10 +10,13 @@
 | 課程詳情頁 | `/a/course/` | `/b/course/` | 活動 6：收藏與報名課程（學習單 6） |
 | 預約試聽頁 | `/a/trial/` | `/b/trial/` | 活動 7：預約試聽（學習單 7） |
 
-另有講師索引頁 `/`、主辦單位公告 `/notice/`、註冊完成 `/done/`。
+另有工作人員索引頁 `/staff/`、學員首頁 `/`、主辦單位公告 `/notice/`、註冊完成 `/done/`。
 
-講師索引首頁另有「活動 8：無障礙檢測練習」，連到本專案的
-`./b/test-practice/1/`，再依頁面連結前往第二、三頁。索引表也提供 A 版正常對照。這些頁面和既有教材使用
+- **工作人員索引頁 `/staff/`**：列出各頁 A 版（良好）與 B 版（有問題）的完整網址，只給講師與助教使用。頁面加上 `noindex`，不會被搜尋引擎收錄，但沒有登入保護，請勿把網址發給學員。
+- **學員首頁 `/`**：練習頁的 logo 與「回教學首頁」連結都會回到這裡。依課程順序列出投影片、活動 1～7 學習單（雲端硬碟「a11y 教材內容／share」資料夾）、活動 4～7 練習頁（活動 5 另附 A 版對照）、活動 8 的 WAVE 檢測練習與三頁練習。活動 8 學習單完成後再加入。連結文字不出現「有問題」「良好」等會透露答案的字樣，也不連到 `/staff/`。網址與學習單連結寫在 `src/pages/other/HomePage.jsx`。
+
+工作人員索引頁另有「活動 8：無障礙檢測練習」，連到本專案的
+`/b/test-practice/1/`，再依頁面連結前往第二、三頁。索引表也提供 A 版正常對照。學員首頁也列出 B 版三頁。這些頁面和既有教材使用
 同一個 Vite 專案，不需要另外安裝、啟動或部署另一個專案。
 
 | 活動 8 頁面 | A 版 | B 版（學習單） |
@@ -42,7 +45,8 @@ Table、Tabs、Accordion、Field、Input、Checkbox 等共用元件。圖片與�
 
 | 頁面 | 網址 |
 |---|---|
-| 講師索引頁 | https://accessibility.coseeing.org/a11y-tutorial/11512-nanshanlife/ |
+| 工作人員索引頁 | https://accessibility.coseeing.org/a11y-tutorial/11512-nanshanlife/staff/ |
+| 學員首頁 | https://accessibility.coseeing.org/a11y-tutorial/11512-nanshanlife/ |
 | 最新消息頁 A 版 | https://accessibility.coseeing.org/a11y-tutorial/11512-nanshanlife/a/news/ |
 | 最新消息頁 B 版 | https://accessibility.coseeing.org/a11y-tutorial/11512-nanshanlife/b/news/ |
 | 服務條款頁 A 版 | https://accessibility.coseeing.org/a11y-tutorial/11512-nanshanlife/a/terms/ |
@@ -88,7 +92,7 @@ npm install
 ## 開發
 
 ```sh
-npm run dev      # 開發伺服器，開啟後先到講師索引頁 http://localhost:5173/a11y-tutorial/11512-nanshanlife/
+npm run dev      # 開發伺服器，開啟後先到工作人員索引頁 http://localhost:5173/a11y-tutorial/11512-nanshanlife/staff/
 npm run lint     # oxlint
 npm test         # 部署前綴、檢測情境與互動測試
 ```
@@ -148,6 +152,6 @@ VITE_BASE_PATH=/a11y-tutorial npm run build
 
 ## WAVE 檢測練習
 
-首頁下方的「WAVE 檢測練習」連到 `/test-demo/`，從舊 A11yTutorial 專案搬入；保留九個 WAVE 目標範例與模擬搜尋、名額查詢、報名功能。
+工作人員索引頁下方的「WAVE 檢測練習」與學員首頁的「活動 8 WAVE 檢測練習」都連到 `/test-demo/`，從舊 A11yTutorial 專案搬入；保留九個 WAVE 目標範例與模擬搜尋、名額查詢、報名功能。
 
 元件與 WAVE 官方分類對照見 [WAVE 練習說明](docs/wave-practice.md)。此頁使用 `@coseeing/ui` 共用元件，資源皆位於 `public/`。

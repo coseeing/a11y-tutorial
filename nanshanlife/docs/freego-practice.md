@@ -11,7 +11,7 @@
 
 ## 九個機器檢測目標
 
-活動 8 的 A／B 版本與首頁其他活動共用索引表：
+活動 8 的 A／B 版本與其他活動共用工作人員索引頁 `/staff/` 的索引表：
 
 - A 版：`/a/test-practice/1/`、`/a/test-practice/2/`、`/a/test-practice/3/`，修正以下九個問題。
 - B 版：`/b/test-practice/1/`、`/b/test-practice/2/`、`/b/test-practice/3/`，保留以下九個問題；兩版學習單均使用 B 版網址。

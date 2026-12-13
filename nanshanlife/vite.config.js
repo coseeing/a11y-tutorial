@@ -14,6 +14,7 @@ const base = pagesBase(process.env.VITE_BASE_PATH)
 // （念出頁面標題、從頁首開始讀），行為與真實網站一致。
 const pages = {
   index: 'index.html',
+  staff: 'staff/index.html',
   'a-instructors': 'a/instructors/index.html',
   'b-instructors': 'b/instructors/index.html',
   'a-news': 'a/news/index.html',
@@ -42,7 +43,7 @@ const pages = {
 }
 
 // 開發伺服器：網址少了結尾斜線（例如 /a/terms）時，Vite 會退回根目錄的 index.html，
-// 學員會落到講師索引頁。這裡改成轉址到 /a/terms/。正式部署的靜態主機通常會自動轉址。
+// 學員會落到根目錄的學員首頁。這裡改成轉址到 /a/terms/。正式部署的靜態主機通常會自動轉址。
 // 此 middleware 在 Vite 去除 base 之前執行，所以比對的路徑要含 base。
 const pageDirs = Object.values(pages)
   .filter((file) => file !== 'index.html')
