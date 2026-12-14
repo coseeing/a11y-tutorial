@@ -48,7 +48,7 @@ export default function StaffIndexPage() {
         <p className="typography-body1 m-0">
           活動 1～7 使用虛構網站「好好學」線上課程平台，活動 8 使用「週末修繕工作坊」。每個頁面都有 A 版（良好）與 B 版（有問題），兩版外觀與文字相同，差異包含輔助科技讀到的資訊，以及活動 8 的文字對比。
         </p>
-        <Table columns={COLUMNS} rows={rows} className="[&_tbody>tr+tr>td]:box-content [&_tbody>tr+tr>td]:pt-[4px]" />
+        <Table columns={COLUMNS} rows={rows} className="[&_tbody>tr+tr>td]:box-content [&_tbody>tr+tr>td]:pt-[12px]" />
         <p className="typography-body2 m-0 text-teal-300">
           例外：講師招募活動頁另有狀態文字、操作指示、下載按鈕的可見文字，以及放大與窄視窗時的排版差異；B 版的消息來源連結與消費者保護法連結，畫面上也顯示完整網址；B 版的表單出錯時只有紅框，沒有錯誤文字。輔助頁：
           <Link href="../notice/" className={textLink}>
