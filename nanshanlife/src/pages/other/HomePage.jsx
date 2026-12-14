@@ -105,6 +105,12 @@ export default function HomePage() {
             <LinkList links={activity.links} />
           </section>
         ))}
+        <section aria-labelledby="cloud-windows-heading" className="grid gap-12">
+          <h2 id="cloud-windows-heading" className="typography-headline3 m-0 text-teal-PRIMARY">
+            雲端 Windows 環境(for mac)
+          </h2>
+          <LinkList links={[{ label: '雲端 Windows 環境(for mac)操作步驟', href: './cloud-windows/' }]} />
+        </section>
       </Container>
     </main>
   )

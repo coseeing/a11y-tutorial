@@ -9,7 +9,7 @@ describe('student home page (/)', () => {
     render(<HomePage />)
     expect(screen.getByRole('heading', { level: 1, name: '無障礙工作坊課程資料' })).toBeInTheDocument()
     const headings = screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent)
-    expect(headings).toEqual(['投影片', ...[1, 2, 3, 4, 5, 6, 7, 8].map((n) => `活動 ${n}`)])
+    expect(headings).toEqual(['投影片', ...[1, 2, 3, 4, 5, 6, 7, 8].map((n) => `活動 ${n}`), '雲端 Windows 環境(for mac)'])
     expect(screen.getAllByRole('link')[0]).toHaveAttribute('href', expect.stringContaining('docs.google.com/presentation/'))
   })
 
@@ -27,6 +27,7 @@ describe('student home page (/)', () => {
       './b/test-practice/1/',
       './b/test-practice/2/',
       './b/test-practice/3/',
+      './cloud-windows/',
     ])
     for (const n of [1, 2, 3, 4, 5, 6, 7, 8]) {
       expect(screen.getByRole('link', { name: new RegExp(`^活動 ${n} 學習單（`) })).toHaveAttribute('href', expect.stringMatching(/^https:\/\/drive\.google\.com\/file\/d\//))
@@ -56,5 +57,34 @@ describe('staff index page (/staff/)', () => {
     const home = readFileSync('index.html', 'utf8')
     expect(home).toContain('<title>無障礙工作坊課程資料</title>')
     expect(home).not.toContain('noindex')
+  })
+})
+
+describe('cloud Windows guide (/cloud-windows/)', () => {
+  it('uses headings, a captioned table, lists and labelled images', async () => {
+    const { default: CloudWindowsPage } = await import('./CloudWindowsPage.jsx')
+    const { container } = render(<CloudWindowsPage />)
+    expect(screen.getByRole('heading', { level: 1, name: '雲端 Windows 環境(for mac)' })).toBeInTheDocument()
+    expect(screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent)).toEqual([
+      '開始之前：索取個人主機資訊',
+      '前置作業：安裝軟體',
+      '操作步驟',
+    ])
+    const steps = screen.getAllByRole('heading', { level: 3 }).map((h) => h.textContent)
+    expect(steps).toHaveLength(11)
+    steps.forEach((text, i) => expect(text).toMatch(new RegExp(`^步驟 ${i + 1}：`)))
+    const table = screen.getByRole('table', { name: '個人主機資訊的用途' })
+    expect(table.querySelectorAll('th[scope="row"]')).toHaveLength(3)
+    expect(screen.getByRole('link', { name: '回課程資料首頁' })).toHaveAttribute('href', '../')
+    for (const name of ['Windows App', 'OpenVPN Connect', 'Karabiner-Elements']) {
+      expect(screen.getByRole('link', { name })).toHaveAttribute('href', expect.stringMatching(/^https:\/\//))
+    }
+    const imgs = [...container.querySelectorAll('img')]
+    expect(imgs.length).toBeGreaterThan(0)
+    expect(imgs.every((img) => img.getAttribute('alt')?.length > 5)).toBe(true)
+  })
+
+  it('entry document has its own title', () => {
+    expect(readFileSync('cloud-windows/index.html', 'utf8')).toContain('<title>雲端 Windows 環境(for mac) - 無障礙工作坊課程資料</title>')
   })
 })

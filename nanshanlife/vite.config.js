@@ -28,6 +28,7 @@ const pages = {
   'a-trial': 'a/trial/index.html',
   'b-trial': 'b/trial/index.html',
   notice: 'notice/index.html',
+  'cloud-windows': 'cloud-windows/index.html',
   done: 'done/index.html',
   'a-practice-1': 'a/test-practice/1/index.html',
   'a-practice-2': 'a/test-practice/2/index.html',
