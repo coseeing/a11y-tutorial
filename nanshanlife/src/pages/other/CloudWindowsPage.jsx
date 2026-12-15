@@ -4,6 +4,7 @@
 
 import { Container, Link } from '@coseeing/ui'
 import { appPath } from '../practice/paths.js'
+import { newTabProps } from '../../site/newTab.js'
 import { textLink } from '../../site/styles.js'
 
 const VMS_URL = 'https://vms.coseeing.org/'
@@ -116,7 +117,7 @@ export default function CloudWindowsPage() {
           <ul className="typography-body1 m-0 grid list-disc gap-8 pl-24">
             {SOFTWARE.map((app) => (
               <li key={app.name}>
-                <Link href={app.href} className={textLink}>
+                <Link href={app.href} className={textLink} {...newTabProps}>
                   {app.name}
                 </Link>
                 ：{app.purpose}
@@ -136,7 +137,7 @@ export default function CloudWindowsPage() {
           <Step number={1} title="登入 Windows VM 管理平台">
             <p className={body}>
               前往{' '}
-              <Link href={VMS_URL} className={textLink}>
+              <Link href={VMS_URL} className={textLink} {...newTabProps}>
                 Windows VM 管理平台（vms.coseeing.org）
               </Link>
               ，輸入主機管理平台帳號密碼登入。
@@ -179,7 +180,7 @@ export default function CloudWindowsPage() {
             <ol className={orderedList}>
               <li>
                 下載 VPN 設定檔：
-                <Link href={OVPN_URL} className={textLink}>
+                <Link href={OVPN_URL} className={textLink} {...newTabProps}>
                   course-vpn.ovpn（Google 雲端硬碟）
                 </Link>
                 。
@@ -314,7 +315,7 @@ export default function CloudWindowsPage() {
           <Step number={11} title="活動結束後關閉主機">
             <p className={body}>
               活動結束後，回到
-              <Link href={VMS_URL} className={textLink}>
+              <Link href={VMS_URL} className={textLink} {...newTabProps}>
                 Windows VM 管理平台
               </Link>
               ，按下「停止」按鈕關閉主機。

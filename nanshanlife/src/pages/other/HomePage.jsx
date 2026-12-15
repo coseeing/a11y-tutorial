@@ -4,6 +4,7 @@
 // 本站頁面一律用相對路徑，部署在不同前綴（正式站、GitHub Pages、本機）都能正確連結。
 
 import { Container, Link } from '@coseeing/ui'
+import { newTabProps } from '../../site/newTab.js'
 import { textLink } from '../../site/styles.js'
 
 const SLIDES_URL =
@@ -63,12 +64,15 @@ const ACTIVITIES = [
   },
 ]
 
+/** 外部資料（投影片、學習單）開新分頁，方便和練習頁對照；站內頁面在同一分頁開啟。 */
+const isExternal = (href) => href.startsWith('https://')
+
 function LinkList({ links }) {
   return (
     <ul className="typography-body1 m-0 grid list-disc gap-8 pl-24">
       {links.map((link) => (
         <li key={link.href}>
-          <Link href={link.href} className={textLink}>
+          <Link href={link.href} className={textLink} {...(isExternal(link.href) ? newTabProps : {})}>
             {link.label}
           </Link>
         </li>

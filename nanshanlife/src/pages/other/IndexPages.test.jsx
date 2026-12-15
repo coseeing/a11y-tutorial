@@ -29,6 +29,18 @@ describe('student home page (/)', () => {
       './b/test-practice/3/',
       './cloud-windows/',
     ])
+    const anchors = [...container.querySelectorAll('a')]
+    const external = anchors.filter((a) => a.getAttribute('href').startsWith('https://'))
+    expect(external).toHaveLength(10)
+    for (const a of external) {
+      expect(a).toHaveAttribute('target', '_blank')
+      expect(a).toHaveAttribute('rel', 'noopener noreferrer')
+      expect(a).toHaveAccessibleDescription('開啟新分頁')
+    }
+    for (const a of anchors.filter((a) => !external.includes(a))) {
+      expect(a).not.toHaveAttribute('target')
+      expect(a).not.toHaveAttribute('title')
+    }
     for (const n of [1, 2, 3, 4, 5, 6, 7, 8]) {
       expect(screen.getByRole('link', { name: new RegExp(`^活動 ${n} 學習單（`) })).toHaveAttribute('href', expect.stringMatching(/^https:\/\/drive\.google\.com\/file\/d\//))
     }
@@ -76,6 +88,13 @@ describe('cloud Windows guide (/cloud-windows/)', () => {
     const table = screen.getByRole('table', { name: '個人主機資訊的用途' })
     expect(table.querySelectorAll('th[scope="row"]')).toHaveLength(3)
     expect(screen.getByRole('link', { name: '回課程資料首頁' })).toHaveAttribute('href', '../')
+    const external = [...container.querySelectorAll('a[href^="https://"]')]
+    expect(external).toHaveLength(6)
+    for (const a of external) {
+      expect(a).toHaveAttribute('target', '_blank')
+      expect(a).toHaveAttribute('rel', 'noopener noreferrer')
+      expect(a).toHaveAccessibleDescription('開啟新分頁')
+    }
     for (const name of ['Windows App', 'OpenVPN Connect', 'Karabiner-Elements']) {
       expect(screen.getByRole('link', { name })).toHaveAttribute('href', expect.stringMatching(/^https:\/\//))
     }
