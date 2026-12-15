@@ -2,6 +2,7 @@ import { Card, Accordion, Link } from "@coseeing/ui"
 import { PreparationChecklist } from "./PreparationChecklist.jsx"
 import { appPath, practicePath } from "./paths.js"
 
+const ENTRY_NOTE = "入場時請出示報名通知。報到後請依工作人員指引入座。"
 
 export default function RemindersPracticePage({ variant = "" }) {
   return (
@@ -24,18 +25,18 @@ export default function RemindersPracticePage({ variant = "" }) {
       </Card>
       <Card title="報名資料" padded><PreparationChecklist variant={variant} /></Card>
       <Card title="入場提醒" padded>
-        <p
-          id="practice-entry-note"
-          className="typography-body2 m-0 grid grid-cols-2 gap-12 rounded-8 px-12 py-12"
-          style={{
-            color: "#ffffff",
-            backgroundColor: "#1f4147",
-            backgroundImage: variant === "a" ? undefined : "linear-gradient(90deg, #1f4147 35%, #b0b0b0 65%)",
-          }}
-        >
-          <span>入場時請出示報名通知。</span>
-          <span>報到後請依工作人員指引入座。</span>
-        </p>
+        {variant === "a" ? (
+          <p id="practice-entry-note" className="typography-body2 m-0 text-teal-700">{ENTRY_NOTE}</p>
+        ) : (
+          <img
+            id="practice-entry-note"
+            src={appPath("/practice/entry-note.png")}
+            alt={ENTRY_NOTE}
+            width="360"
+            height="80"
+            className="h-auto max-w-full"
+          />
+        )}
       </Card>
       <Link href={practicePath(1, variant)} className="typography-body1 self-start underline">回到活動導覽</Link>
     </>
