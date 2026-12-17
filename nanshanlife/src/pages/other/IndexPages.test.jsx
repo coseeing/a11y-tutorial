@@ -9,7 +9,7 @@ describe('student home page (/)', () => {
     render(<HomePage />)
     expect(screen.getByRole('heading', { level: 1, name: '無障礙工作坊課程資料' })).toBeInTheDocument()
     const headings = screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent)
-    expect(headings).toEqual(['投影片', ...[1, 2, 3, 4, 5, 6, 7, 8].map((n) => `活動 ${n}`), '雲端 Windows 環境(for mac)'])
+    expect(headings).toEqual(['投影片', ...[1, 2, 3, 4, 5, 6, 7, 8].map((n) => `活動 ${n}`)])
     expect(screen.getAllByRole('link')[0]).toHaveAttribute('href', expect.stringContaining('docs.google.com/presentation/'))
   })
 
@@ -27,7 +27,6 @@ describe('student home page (/)', () => {
       './b/test-practice/1/',
       './b/test-practice/2/',
       './b/test-practice/3/',
-      './cloud-windows/',
     ])
     const anchors = [...container.querySelectorAll('a')]
     const external = anchors.filter((a) => a.getAttribute('href').startsWith('https://'))
@@ -59,7 +58,23 @@ describe('staff index page (/staff/)', () => {
     expect(hrefs).toContain('../notice/')
     expect(hrefs).toContain('../done/')
     expect(hrefs).toContain('../test-demo/')
-    expect(hrefs.every((href) => href.startsWith('../'))).toBe(true)
+    expect(screen.getByRole('link', { name: '雲端 Windows 環境(for mac)操作步驟' })).toHaveAttribute('href', '../cloud-windows/')
+    expect(hrefs.slice(1).every((href) => href.startsWith('../'))).toBe(true)
+  })
+
+  it('puts the slides with speaker notes first, and keeps them off the student home page', () => {
+    const { unmount } = render(<StaffIndexPage />)
+    expect(screen.getAllByRole('heading', { level: 2 })[0]).toHaveTextContent('投影片')
+    const slides = screen.getAllByRole('link')[0]
+    expect(slides).toHaveAccessibleName('課程投影片：含備忘稿（Google 簡報）')
+    expect(slides).toHaveAttribute('target', '_blank')
+    expect(slides).toHaveAttribute('rel', 'noopener noreferrer')
+    expect(slides).toHaveAccessibleDescription('開啟新分頁')
+    const href = slides.getAttribute('href')
+    expect(href).toContain('docs.google.com/presentation/')
+    unmount()
+    const { container } = render(<HomePage />)
+    expect([...container.querySelectorAll('a')].map((a) => a.getAttribute('href'))).not.toContain(href)
   })
 
   it('entry documents carry the right titles and robots settings', () => {

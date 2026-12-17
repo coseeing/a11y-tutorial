@@ -12,9 +12,9 @@
 
 另有工作人員索引頁 `/staff/`、學員首頁 `/`、主辦單位公告 `/notice/`、註冊完成 `/done/`、雲端 Windows 環境(for mac)說明 `/cloud-windows/`。
 
-- **雲端 Windows 環境(for mac)說明 `/cloud-windows/`**：學員首頁最底部「雲端 Windows 環境(for mac)」連到這裡。內容取自 Google 文件「雲端 windows 環境」的「學員操作步驟」分頁，改寫成標題、清單、連結與表格的無障礙格式。原始碼在 `src/pages/other/CloudWindowsPage.jsx`，截圖在 `public/cloud-windows/`（已轉成 WebP，第 9 張已遮蔽 Apple 帳號姓名）。文件更新時請一併更新此頁。
+- **雲端 Windows 環境(for mac)說明 `/cloud-windows/`**：工作人員索引頁 `/staff/` 最底部「雲端 Windows 環境(for mac)」連到這裡，學員首頁不放連結；使用 Mac 的學員需要時，由講師提供本頁網址。內容取自 Google 文件「雲端 windows 環境」的「學員操作步驟」分頁，改寫成標題、清單、連結與表格的無障礙格式。原始碼在 `src/pages/other/CloudWindowsPage.jsx`，截圖在 `public/cloud-windows/`（已轉成 WebP，第 9 張已遮蔽 Apple 帳號姓名）。文件更新時請一併更新此頁。
 
-- **工作人員索引頁 `/staff/`**：列出各頁 A 版（良好）與 B 版（有問題）的完整網址，只給講師與助教使用。頁面加上 `noindex`，不會被搜尋引擎收錄，但沒有登入保護，請勿把網址發給學員。
+- **工作人員索引頁 `/staff/`**：最上方是含備忘稿的課程投影片，接著列出各頁 A 版（良好）與 B 版（有問題）的完整網址，只給講師與助教使用。頁面加上 `noindex`，不會被搜尋引擎收錄，但沒有登入保護，請勿把網址發給學員。
 - **學員首頁 `/`**：練習頁的 logo 與「回教學首頁」連結都會回到這裡。依課程順序列出投影片、活動 1～8 學習單（雲端硬碟「a11y 教材內容／share」資料夾）、活動 4～7 練習頁（活動 5 另附 A 版對照）、活動 8 的 WAVE 檢測練習與三頁練習。連結文字不出現「有問題」「良好」等會透露答案的字樣，也不連到 `/staff/`。網址與學習單連結寫在 `src/pages/other/HomePage.jsx`。
 
 工作人員索引頁另有「活動 8：無障礙檢測練習」，連到本專案的

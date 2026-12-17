@@ -1,4 +1,5 @@
-// 雲端 Windows 環境(for mac)說明頁（/cloud-windows/）：學員首頁最底部「雲端 Windows 環境(for mac)」連到這裡。
+// 雲端 Windows 環境(for mac)說明頁（/cloud-windows/）：工作人員索引頁 /staff/ 最底部連到這裡，學員首頁不放連結。
+// 講師可能把本頁網址直接發給使用 Mac 的學員，所以「回課程資料首頁」連到學員首頁，不可連到 /staff/。
 // 內容來自 Google 文件「雲端 windows 環境」的「學員操作步驟」分頁。
 // 截圖放在 public/cloud-windows/，第 9 張已遮蔽 Apple 帳號姓名。
 
